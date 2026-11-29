@@ -55,13 +55,17 @@ export async function browserWorkspace(request, secret) {
   };
 }
 
-export function validWriteOrigin(request, publicOrigin) {
+// Also opt in to the exact second frontend while the legacy origin stays live.
+const MIGRATION_ORIGIN = "https://ripple.0xque.com";
+
+export function validWriteOrigin(request, publicOrigin, migrationOrigin) {
   if (["GET", "HEAD", "OPTIONS"].includes(request.method)) return true;
   if (request.headers.get("sec-fetch-site") === "cross-site") return false;
   const origin = request.headers.get("Origin");
   if (!origin) return false;
   try {
-    const allowed = [new URL(request.url).origin, publicOrigin].filter(Boolean)
+    const additional = migrationOrigin === MIGRATION_ORIGIN ? migrationOrigin : null;
+    const allowed = [new URL(request.url).origin, publicOrigin, additional].filter(Boolean)
       .map((value) => new URL(value).origin);
     return allowed.includes(new URL(origin).origin) &&
       (request.headers.get("Content-Type") || "").toLowerCase().startsWith("application/json");
