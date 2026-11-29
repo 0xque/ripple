@@ -67,7 +67,7 @@ export default {
     if (!env.RIPPLE_WORKSPACE || !env.RIPPLE_SESSION_SECRET) {
       return Response.json({ error: "Backend not configured" }, { status: 503 });
     }
-    if (!validWriteOrigin(request, env.PUBLIC_ORIGIN)) {
+    if (!validWriteOrigin(request, env.PUBLIC_ORIGIN, env.MIGRATION_PUBLIC_ORIGIN)) {
       return Response.json({ error: "Invalid request origin" }, { status: 403 });
     }
     try {

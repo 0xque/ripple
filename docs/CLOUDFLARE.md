@@ -17,7 +17,7 @@ The Worker is implemented in [workers/index.mjs](../workers/index.mjs). It share
 1. Create the Worker `ripple-api` with `workers/index.mjs` as the main ES module and its relative imports, `nodejs_compat` enabled, and a migration `new_sqlite_classes: ["RippleWorkspace"]`.
 2. Bind Durable Object namespace `RIPPLE_WORKSPACE` to class `RippleWorkspace`.
 3. Add secret `RIPPLE_SESSION_SECRET` with at least 32 unpredictable characters. **Never commit or print it.** 
-4. Set plain-text variable `PUBLIC_ORIGIN=https://ripple.querencia.art`.
+4. Set plain-text variable `PUBLIC_ORIGIN=https://ripple.querencia.art`. For the parallel hostname migration only, optionally set `MIGRATION_PUBLIC_ORIGIN=https://ripple.0xque.com`. The migration setting accepts only that exact value. Keep the legacy frontend and proxy routes intact: signed workspace cookies are host-only, so the new hostname starts a separate workspace rather than restoring a legacy one.
 5. Attach the Worker to `ripple-api.querencia.art` as a custom domain. Do not move the existing public `ripple.querencia.art` CNAME.
 6. Before changing Vercel routes, check `https://ripple-api.querencia.art/_health` and verify the project API returns a signed session cookie and persistent state.
 7. Add only the project/simulation API rewrites in `vercel.json` and redeploy the Vite frontend from `main`. Read-only Quick Ripple routes stay on Vercel.
